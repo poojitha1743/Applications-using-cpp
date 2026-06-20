@@ -1,0 +1,95 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Base Class
+class Vehicle {
+protected:
+    string vehicleName;
+    double rentPerDay;
+
+public:
+    Vehicle(string name, double rent) {
+        vehicleName = name;
+        rentPerDay = rent;
+    }
+
+    void displayDetails() {
+        cout << "\nVehicle Name: " << vehicleName << endl;
+        cout << "Rent Per Day: Rs. " << rentPerDay << endl;
+    }
+};
+
+// Derived Class - Car
+class Car : public Vehicle {
+public:
+    Car(string name, double rent) : Vehicle(name, rent) {}
+
+    void rentVehicle(int days) {
+        cout << "Total Car Rent: Rs. "
+             << rentPerDay * days << endl;
+    }
+};
+
+// Derived Class - Bike
+class Bike : public Vehicle {
+public:
+    Bike(string name, double rent) : Vehicle(name, rent) {}
+
+    void rentVehicle(int days) {
+        cout << "Total Bike Rent: Rs. "
+             << rentPerDay * days << endl;
+    }
+};
+
+int main() {
+    Car car("Honda City", 2000);
+    Bike bike("Royal Enfield", 800);
+
+    int choice, days;
+
+    cout << "Welcome to Vehicle Rental System" << endl;
+
+    do {
+        cout << "\n========= MENU =========";
+        cout << "\n1. View Car Details";
+        cout << "\n2. Rent Car";
+        cout << "\n3. View Bike Details";
+        cout << "\n4. Rent Bike";
+        cout << "\n5. Exit";
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+        case 1:
+            car.displayDetails();
+            break;
+
+        case 2:
+            cout << "Enter number of rental days: ";
+            cin >> days;
+            car.rentVehicle(days);
+            break;
+
+        case 3:
+            bike.displayDetails();
+            break;
+
+        case 4:
+            cout << "Enter number of rental days: ";
+            cin >> days;
+            bike.rentVehicle(days);
+            break;
+
+        case 5:
+            cout << "Thank you for using Vehicle Rental System!" << endl;
+            break;
+
+        default:
+            cout << "Invalid choice! Please try again." << endl;
+        }
+
+    } while (choice != 5);
+
+    return 0;
+}
